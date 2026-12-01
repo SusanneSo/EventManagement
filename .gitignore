@@ -1,0 +1,14 @@
+# Local database configuration
+config/database.local.php
+
+# Environment files
+.env
+.env.*
+
+# Dependencies and editor files
+/vendor/
+.vscode/
+.idea/
+
+# Temporary files
+*.log

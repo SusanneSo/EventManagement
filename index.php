@@ -1,5 +1,10 @@
-
 <?php
+session_start();
+
+if (isset($_SESSION["user_id"]) && empty($_SESSION["logout_token"])) {
+    $_SESSION["logout_token"] = bin2hex(random_bytes(32));
+}
+
 require_once __DIR__ . '/config/database.local.php';
 
 $sql = "SELECT id, title, description, event_date, location
@@ -30,6 +35,37 @@ while ($row = $result->fetch_assoc()) {
 <nav class="navbar navbar-dark bg-primary">
     <div class="container">
         <a class="navbar-brand" href="index.php">EventManagement</a>
+
+        <div class="d-flex gap-2">
+
+            <?php if (isset($_SESSION["user_id"])): ?>
+
+                <a href="dashboard.php" class="btn btn-outline-light">
+                    Mein Bereich
+                </a>
+
+                <form method="POST" action="logout.php">
+                    <input type="hidden" name="token"
+                           value="<?= htmlspecialchars($_SESSION["logout_token"]) ?>">
+
+                    <button type="submit" class="btn btn-outline-light">
+                        Ausloggen
+                    </button>
+                </form>
+
+            <?php else: ?>
+
+                <a href="login.php" class="btn btn-outline-light">
+                    Login
+                </a>
+
+                <a href="register.php" class="btn btn-light">
+                    Registrieren
+                </a>
+
+            <?php endif; ?>
+
+        </div>
     </div>
 </nav>
 
